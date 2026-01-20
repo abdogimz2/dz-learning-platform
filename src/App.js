@@ -1,9 +1,34 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 import Navbar from './components/common/Navbar/Navbar';
 import Footer from './components/common/Footer/Footer';
 
 function App() {
+  // حالة لزر التمرير للأعلى
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  // تأثير للتحقق من التمرير
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // دالة للتمرير للأعلى
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <div className="App">
       {/* Navbar في الأعلى */}
@@ -127,26 +152,27 @@ function App() {
           <h2 className="section-title">المستويات المتاحة</h2>
           
           <div className="levels-container">
-          <div className="level-card middle-level">
-  <div className="level-header">
-    <h3>التعليم المتوسط</h3>
-    <span className="level-grade">السنة 1-4</span>
-  </div>
-  <ul className="level-subjects">
-    <li>الرياضيات</li>
-    <li>اللغة العربية</li>
-    <li>اللغة الفرنسية</li>
-    <li>اللغة الإنجليزية</li> {/* ← مضافة */}
-    <li>العلوم الطبيعية</li>
-    <li>الفيزياء</li> {/* ← مضافة */}
-    <li>التاريخ والجغرافيا</li> {/* ← مضافة */}
-    <li>التربية الإسلامية</li>
-    <li>التربية المدنية</li>
-    <li>التربية الفنية</li>
-    <li>الإعلام الآلي</li>
-  </ul>
-  <button className="level-btn">تصفح المواد</button>
-</div>
+            <div className="level-card middle-level">
+              <div className="level-header">
+                <h3>التعليم المتوسط</h3>
+                <span className="level-grade">السنة 1-4</span>
+              </div>
+              <ul className="level-subjects">
+                <li>الرياضيات</li>
+                <li>اللغة العربية</li>
+                <li>اللغة الفرنسية</li>
+                <li>اللغة الإنجليزية</li>
+                <li>العلوم الطبيعية</li>
+                <li>الفيزياء</li>
+                <li>التاريخ والجغرافيا</li>
+                <li>التربية الإسلامية</li>
+                <li>التربية المدنية</li>
+                <li>التربية الفنية</li>
+                <li>الإعلام الآلي</li>
+              </ul>
+              <button className="level-btn">تصفح المواد</button>
+            </div>
+            
             <div className="level-card highschool-level">
               <div className="level-header">
                 <h3>التعليم الثانوي</h3>
@@ -205,6 +231,17 @@ function App() {
       
       {/* Footer في الأسفل */}
       <Footer />
+
+      {/* زر التمرير للأعلى */}
+      {showScrollTop && (
+        <button 
+          className="scroll-top-btn"
+          onClick={scrollToTop}
+          aria-label="التمرير إلى الأعلى"
+        >
+          ↑
+        </button>
+      )}
     </div>
   );
 }
