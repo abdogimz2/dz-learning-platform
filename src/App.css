@@ -1,38 +1,473 @@
-.App {
+/* App.css - النسخة الكاملة */
+
+/* إعدادات عامة */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+  direction: rtl;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+  min-height: calc(100vh - 140px);
+  padding: 0;
+}
+
+/* قسم البطل (Hero) */
+.hero-section {
+  background: #ffffff;
+  color: #333;
+  padding: 80px 20px;
+  text-align: center;
+  margin-bottom: 60px;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8e8e8;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.hero-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  font-weight: 800;
+  color: #00A859; /* أخضر فقط للعنوان */
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #555; /* رمادي للنصوص */
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  color: #666; /* رمادي داكن */
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #00A859;
+  color: white;
+  /* ... */
+}
+
+.btn-primary:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #00A859;
+  border: 2px solid #00A859;
+  /* ... */
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.stat-label {
+  font-size: 1rem;
+  opacity: 0.8;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* قسم الميزات */
+.features-section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 1.2rem;
+  margin-bottom: 60px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.feature-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: #00A859;
+}
+
+.feature-icon {
+  font-size: 3.5rem;
+  margin-bottom: 25px;
+  display: block;
+}
+
+.feature-title {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.feature-description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* قسم المستويات */
+.levels-section {
+  padding: 80px 20px;
+  background-color: #f1f8ff;
+  border-radius: 30px;
+  margin: 40px auto;
+  max-width: 1200px;
+}
+
+.levels-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  margin-top: 50px;
+  align-items: stretch; /* يجعل البطاقات متساوية الارتفاع */
+}
+
+.level-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
+  height: auto;
+  min-height: 520px; /* ارتفاع أدنى */
+}
+
+.level-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.middle-level {
+  border-top: 5px solid #3498db;
+}
+
+.highschool-level {
+  border-top: 5px solid #e74c3c;
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+  flex-shrink: 0; /* يمنع الانكماش */
+}
+
+.level-header h3 {
+  color: #2c3e50;
+  font-size: 1.8rem;
+}
+
+.level-grade {
+  background-color: #ecf0f1;
+  color: #7f8c8d;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.level-subjects {
+  list-style: none;
+  margin-bottom: 25px;
+  flex-grow: 1; /* يأخذ المساحة المتاحة */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* عمودين */
+  gap: 10px 20px;
+}
+
+.level-subjects li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #555;
+  position: relative;
+  padding-right: 25px;
+  font-size: 0.95rem;
+}
+
+.level-subjects li:before {
+  content: "✓";
+  color: #00A859;
+  position: absolute;
+  right: 0;
+  font-weight: bold;
+}
+
+.specialties {
+  margin-bottom: 25px;
+  flex-grow: 1; /* يأخذ المساحة المتاحة */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 أعمدة للتخصصات */
+  gap: 20px;
+}
+
+.specialty {
+  margin-bottom: 0;
+}
+
+.specialty h4 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  text-align: center;
+}
+.specialty ul {
+  list-style: none;
+  padding-right: 0;
+  text-align: center;
+}
+
+.specialty li {
+  padding: 8px 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.specialty li:before {
+  content: "•";
+  color: #00A859;
+  position: absolute;
+  right: -15px;
+  font-size: 1.5rem;
+}
+
+.level-btn {
+  background-color: #00A859;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+  width: 100%;
+  margin-top: auto; /* يدفع الزر للأسفل */
+  flex-shrink: 0; /* يمنع انكماش الزر */
+}
+
+.level-btn:hover {
+  background-color: #008248;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 168, 89, 0.3);
+}
+
+/* قسم دعوة للعمل */
+.cta-section {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  border-radius: 30px;
+  margin: 60px auto;
+  max-width: 1200px;
+}
+
+.cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.cta-text {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  line-height: 1.8;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  flex-wrap: wrap;
+}
+
+.cta-btn-primary, .cta-btn-secondary {
+  padding: 18px 40px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+  border: none;
+}
+
+.cta-btn-primary {
+  background-color: #00A859;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.cta-btn-primary:hover {
+  background-color: #008248;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 168, 89, 0.3);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.cta-btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.cta-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .hero-buttons, .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn-primary, .btn-secondary, .cta-btn-primary, .cta-btn-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .hero-stats {
+    gap: 30px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .levels-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .feature-card, .level-card {
+    padding: 30px 20px;
   }
 }
