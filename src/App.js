@@ -2,6 +2,79 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import Navbar from './components/common/Navbar/Navbar';
 import Footer from './components/common/Footer/Footer';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { TypeAnimation } from 'react-type-animation';
+import { animated, useSpring } from 'react-spring';
+import ParticleBackground from './components/common/Particles/ParticleBackground';
+
+// مكون الزر المتحرك - النسخة المصححة
+const AnimatedButton = ({ children, type }) => {
+  const [hovered, setHovered] = useState(false);
+  
+  // استخدم useState بدل useSpring للتبسيط
+  const buttonStyle = {
+    backgroundColor: type === 'primary' ? '#00A859' : 'transparent',
+    color: type === 'primary' ? 'white' : '#00A859',
+    border: type === 'primary' ? 'none' : '2px solid #00A859',
+    padding: '15px 35px',
+    fontSize: '1.1rem',
+    borderRadius: '10px',
+    cursor: 'pointer',
+    fontWeight: 'bold',
+    transition: 'all 0.3s ease',
+    fontFamily: "'Cairo', sans-serif",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '10px',
+    transform: hovered ? 'scale(1.05)' : 'scale(1)',
+    boxShadow: hovered 
+      ? '0 15px 30px rgba(0, 168, 89, 0.3)' 
+      : '0 5px 15px rgba(0, 168, 89, 0.2)'
+  };
+
+  return (
+    <button
+      className={type === 'primary' ? 'btn-primary' : 'btn-secondary'}
+      style={buttonStyle}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {children}
+    </button>
+  );
+};
+
+// مكون الإحصائيات المتحركة - النسخة المصححة
+const StatItem = ({ number, label, delay }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1
+  });
+
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (inView) {
+      const timer = setTimeout(() => {
+        setCount(parseInt(number));
+      }, delay * 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [inView, number, delay]);
+
+  return (
+    <div className="stat-item" ref={ref}>
+      <div className="stat-number">
+        {count}
+        {number.includes('/') && '/'}
+        {number.includes('+') && '+'}
+      </div>
+      <div className="stat-label">{label}</div>
+    </div>
+  );
+};
 
 function App() {
   // حالة لزر التمرير للأعلى
@@ -37,51 +110,88 @@ function App() {
       {/* المحتوى الرئيسي */}
       <main className="main-content">
         
-        {/* قسم البطل (Hero) */}
-        <section className="hero-section">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <span className="hero-icon">🎓</span>
-              المنصة التعليمية الجزائرية
-            </h1>
-            
-            <p className="hero-subtitle">
-              منصة متكاملة للتعلم والاختبارات لجميع المستويات الدراسية
-              في الجزائر
-            </p>
-            
-            <p className="hero-description">
-              نوفر لك بيئة تعليمية تفاعلية تحتوي على دروس مفصلة، 
-              اختبارات تقييمية، ونظام تحفيزي لتحقيق أفضل النتائج.
-            </p>
-            
-            <div className="hero-buttons">
-              <button className="btn-primary">
-                <span className="btn-icon">🚀</span>
-                ابدأ التعلم الآن
-              </button>
-              <button className="btn-secondary">
-                <span className="btn-icon">📚</span>
-                تصفح المواد
-              </button>
-            </div>
-          </div>
-          
-          <div className="hero-stats">
-            <div className="stat-item">
-              <div className="stat-number">500+</div>
-              <div className="stat-label">درس تعليمي</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number">1000+</div>
-              <div className="stat-label">سؤال اختباري</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number">24/7</div>
-              <div className="stat-label">دعم متواصل</div>
-            </div>
-          </div>
-        </section>
+{/* قسم البطل (Hero) - النسخة الخيالية */}
+<motion.section 
+  className="hero-section"
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 1 }}
+>
+  {/* الجسيمات المتحركة */}
+  <ParticleBackground />
+  
+  <div className="hero-content">
+    <motion.div
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.2, duration: 0.8 }}
+    >
+      <h1 className="hero-title">
+        <span className="hero-icon">🎓</span>
+        <TypeAnimation
+          sequence={[
+            'المنصة التعليمية الجزائرية',
+            1000,
+            'منصة المستقبل التعليمي',
+            1000,
+            'بوابتك للتميز الدراسي',
+            1000
+          ]}
+          wrapper="span"
+          speed={50}
+          repeat={Infinity}
+        />
+      </h1>
+    </motion.div>
+    
+    <motion.p 
+      className="hero-subtitle"
+      initial={{ y: 30, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.4, duration: 0.8 }}
+    >
+      منصة متكاملة للتعلم والاختبارات لجميع المستويات الدراسية
+    </motion.p>
+    
+    <motion.p 
+      className="hero-description"
+      initial={{ y: 30, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.6, duration: 0.8 }}
+    >
+      نوفر لك بيئة تعليمية تفاعلية تحتوي على دروس مفصلة، 
+      اختبارات تقييمية، ونظام تحفيزي لتحقيق أفضل النتائج.
+    </motion.p>
+    
+    <motion.div 
+      className="hero-buttons"
+      initial={{ y: 50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.8, duration: 0.8 }}
+    >
+      <AnimatedButton type="primary">
+        <span className="btn-icon">🚀</span>
+        ابدأ التعلم الآن
+      </AnimatedButton>
+      
+      <AnimatedButton type="secondary">
+        <span className="btn-icon">📚</span>
+        تصفح المواد
+      </AnimatedButton>
+    </motion.div>
+  </div>
+  
+  <motion.div 
+    className="hero-stats"
+    initial={{ y: 50, opacity: 0 }}
+    animate={{ y: 0, opacity: 1 }}
+    transition={{ delay: 1, duration: 0.8 }}
+  >
+    <StatItem number="500+" label="درس تعليمي" delay={1.2} />
+    <StatItem number="1000+" label="سؤال اختباري" delay={1.4} />
+    <StatItem number="24/7" label="دعم متواصل" delay={1.6} />
+  </motion.div>
+</motion.section>
         
         {/* قسم الميزات */}
         <section className="features-section">
